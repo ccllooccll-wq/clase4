@@ -19,12 +19,18 @@ public class UsuarioServiceImpl implements UsuarioService {
     private UsuarioRepository usuarioRepository;
 
     @Override
-    public UsuarioDto guardar (UsuarioDto usuarioDto){
-        Usuario usuario = new Usuario();
+    public UsuarioDto guardar(UsuarioDto usuarioDto) {
+        Usuario usuario;
+        if ("ADMIN".equalsIgnoreCase(usuarioDto.getRol())) {
+            usuario = new UsuarioAdmin();
+        } else {
+            usuario = new Usuario();
+        }
         usuario.setNombre(usuarioDto.getNombre());
         usuario.setEmail(usuarioDto.getEmail());
-        Usuario guardar =   usuarioRepository.save(usuario);
-        return new UsuarioDto(guardar);
+
+        Usuario guardado = usuarioRepository.save(usuario);
+        return new UsuarioDto(guardado);
     }
 
     @Override
@@ -40,12 +46,5 @@ public class UsuarioServiceImpl implements UsuarioService {
         return usuarioRepository.listarActivos();
     }
 
-    @Override
-    public UsuarioDto guardarAdmin (UsuarioDto usuarioDto){
-        Usuario usuario = new UsuarioAdmin();
-        usuario.setNombre(usuarioDto.getNombre());
-        usuario.setEmail(usuarioDto.getEmail());
-        Usuario guardar =   usuarioRepository.save(usuario);
-        return new UsuarioDto(guardar);
-    }
+
 }

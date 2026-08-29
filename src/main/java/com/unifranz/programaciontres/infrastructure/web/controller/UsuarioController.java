@@ -16,7 +16,7 @@ public class UsuarioController {
     private UsuarioService usuarioService;
 
     @PostMapping
-    public ResponseEntity<UsuarioDto> guardar (@RequestBody UsuarioDto usuarioDto){
+    public ResponseEntity<UsuarioDto> guardar(@RequestBody UsuarioDto usuarioDto) {
         UsuarioDto usuario = usuarioService.guardar(usuarioDto);
         return ResponseEntity.ok(usuario);
     }
@@ -31,9 +31,4 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.listarActivos());
     }
 
-    @PostMapping("/guardarAdmin")
-    public ResponseEntity<UsuarioDto> guardarAdmin (@RequestBody UsuarioDto usuarioDto){
-        UsuarioDto usuario = usuarioService.guardarAdmin(usuarioDto);
-        return ResponseEntity.ok(usuario);
-    }
 }
